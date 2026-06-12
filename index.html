@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#00ff88">
+
+<title>Calculator PRO MAX Mobile</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:10px;
+}
+
+.calculator{
+width:100%;
+max-width:450px;
+background:#111827;
+border-radius:25px;
+padding:15px;
+box-shadow:0 0 30px rgba(0,255,136,.2);
+}
+
+.header{
+text-align:center;
+margin-bottom:10px;
+}
+
+.header h1{
+font-size:22px;
+color:#00ff88;
+}
+
+.clock{
+font-size:14px;
+margin-top:5px;
+color:#94a3b8;
+}
+
+.display{
+width:100%;
+height:90px;
+background:#1f2937;
+border:none;
+border-radius:15px;
+color:white;
+font-size:32px;
+text-align:right;
+padding:15px;
+margin-bottom:15px;
+outline:none;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+height:65px;
+border:none;
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+touch-action:manipulation;
+}
+
+.number{
+background:#374151;
+color:white;
+}
+
+.operator{
+background:#f59e0b;
+color:white;
+}
+
+.function{
+background:#2563eb;
+color:white;
+}
+
+.equal{
+background:#10b981;
+color:white;
+}
+
+.clear{
+background:#ef4444;
+color:white;
+}
+
+.history{
+margin-top:15px;
+background:#1f2937;
+padding:10px;
+border-radius:15px;
+max-height:140px;
+overflow:auto;
+font-size:13px;
+}
+
+.footer{
+margin-top:15px;
+text-align:center;
+}
+
+.footer a{
+display:block;
+margin-top:6px;
+color:#ff66c4;
+text-decoration:none;
+}
+
+.footer a:hover{
+color:white;
+}
+
+@media(max-width:480px){
+
+.display{
+font-size:28px;
+height:80px;
+}
+
+button{
+height:60px;
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+
+<div class="header">
+<h1>Calculator PRO MAX</h1>
+<div class="clock" id="clock"></div>
+</div>
+
+<input type="text" id="display" class="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="function" onclick="backspace()">⌫</button>
+<button class="function" onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="function" onclick="append('Math.PI')">π</button>
+<button class="number" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="function" onclick="append('Math.sqrt(')">√</button>
+<button class="function" onclick="append('Math.sin(')">sin</button>
+<button class="function" onclick="append('Math.cos(')">cos</button>
+<button class="function" onclick="append('Math.tan(')">tan</button>
+
+<button class="function" onclick="square()">x²</button>
+<button class="function" onclick="cube()">x³</button>
+<button class="function" onclick="factorial()">n!</button>
+<button class="function" onclick="randomNumber()">Rnd</button>
+
+</div>
+
+<div class="history">
+<b>History</b>
+<div id="history"></div>
+</div>
+
+<div class="footer">
+
+<b style="color:#00ff88;">Made by Ethiopia | NEVER DIE</b>
+
+
+</div>
+
+</div>
+
+<script>
+
+const display=document.getElementById("display");
+const historyDiv=document.getElementById("history");
+
+function append(v){
+display.value+=v;
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+function backspace(){
+display.value=display.value.slice(0,-1);
+}
+
+function calculate(){
+
+try{
+
+let exp=display.value.replace(/%/g,"/100");
+
+let result=eval(exp);
+
+historyDiv.innerHTML=
+display.value+" = "+result+"<br>"+historyDiv.innerHTML;
+
+localStorage.setItem("history",historyDiv.innerHTML);
+
+display.value=result;
+
+}catch{
+
+display.value="Error";
+
+}
+
+}
+
+function square(){
+display.value=Math.pow(eval(display.value),2);
+}
+
+function cube(){
+display.value=Math.pow(eval(display.value),3);
+}
+
+function randomNumber(){
+display.value=Math.random();
+}
+
+function factorial(){
+
+let n=parseInt(eval(display.value));
+
+if(n<0){
+display.value="Error";
+return;
+}
+
+let r=1;
+
+for(let i=2;i<=n;i++){
+r*=i;
+}
+
+display.value=r;
+
+}
+
+setInterval(()=>{
+
+document.getElementById("clock").innerHTML=
+new Date().toLocaleString();
+
+},1000);
+
+historyDiv.innerHTML=
+localStorage.getItem("history")||"";
+
+</script>
+
+</body>
+</html>
+
